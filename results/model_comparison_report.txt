@@ -1,0 +1,35 @@
+
+==================================================
+           MODEL COMPARISON & SELECTION           
+==================================================
+
+              Model  Accuracy  Precision  Recall  F1 Score  ROC AUC
+Logistic Regression    0.9042     0.9171  0.9691    0.9424   0.9474
+      Decision Tree    0.8333     0.8850  0.9124    0.8985   0.7339
+      Random Forest    0.8917     0.9038  0.9691    0.9353   0.9089
+                KNN    0.8667     0.8894  0.9536    0.9204   0.8597
+                SVM    0.9000     0.9087  0.9742    0.9403   0.9390
+
+--------------------------------------------------
+SELECTED BEST MODEL : Logistic Regression
+--------------------------------------------------
+Evaluation Metrics:
+- Accuracy  : 0.9042 (90.42%)
+- Precision : 0.9171
+- Recall    : 0.9691
+- F1 Score  : 0.9424
+- ROC AUC   : 0.9474
+
+ACADEMIC JUSTIFICATION:
+-----------------------
+The 'Logistic Regression' model was selected as the optimal algorithm because it achieved 
+the highest F1-Score (0.9424) and robust generalization performance 
+across both placed and unplaced student classes.
+
+While Accuracy measures total correct classifications, F1-Score provides a balanced harmonic 
+mean of Precision and Recall. In placement prediction, minimizing False Positives (overestimating 
+chance of placement) and False Negatives (missing vulnerable unplaced students) is critical. 
+Tree-based ensemble architectures (like Random Forest) effectively capture non-linear 
+feature interactions (e.g., Coding Skill x CGPA x Backlogs) without overfitting on 
+outlier noise.
+==================================================

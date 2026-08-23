@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Placement Prediction & Career Analysis System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --card-bg: rgba(30, 41, 59, 0.75);
+            --card-border: rgba(255, 255, 255, 0.12);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-blue: #38bdf8;
+            --accent-green: #22c55e;
+            --accent-amber: #f59e0b;
+            --accent-red: #ef4444;
+            --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        header h1 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.85rem;
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--accent-blue);
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 950px) {
+            .grid-layout { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 1rem;
+            padding: 1.75rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            margin-bottom: 1.5rem;
+        }
+
+        .card h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid { grid-template-columns: 1fr; }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.6rem 0.8rem;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 0.5rem;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .slider-control {
+            accent-color: var(--accent-blue);
+            height: 6px;
+            cursor: pointer;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #38bdf8 0%, #3b82f6 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(56, 189, 248, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-secondary);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--text-primary);
+        }
+
+        /* Results Panel Styles */
+        .prob-meter-container {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .prob-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.4rem 1.25rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .status-high { background: rgba(34, 197, 94, 0.2); color: var(--accent-green); border: 1px solid var(--accent-green); }
+        .status-mod { background: rgba(245, 158, 11, 0.2); color: var(--accent-amber); border: 1px solid var(--accent-amber); }
+        .status-low { background: rgba(239, 68, 68, 0.2); color: var(--accent-red); border: 1px solid var(--accent-red); }
+
+        .tier-box {
+            margin-top: 1rem;
+            padding: 0.8rem 1rem;
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 0.5rem;
+            border-left: 4px solid var(--accent-green);
+            text-align: left;
+        }
+
+        .tier-title { font-weight: 800; font-size: 1.05rem; color: var(--accent-green); }
+        .tier-goal { font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem; }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 9999px;
+        }
+
+        .section-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .role-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .role-card {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+        }
+
+        .role-card h4 { font-size: 0.9rem; color: var(--text-primary); font-weight: 700; }
+        .role-card p { font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.25rem; }
+
+        .benchmark-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .benchmark-table th, .benchmark-table td {
+            padding: 0.5rem 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .benchmark-table th { color: var(--accent-blue); font-weight: 700; }
+
+        .factor-list, .rec-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .factor-list li, .rec-list li {
+            font-size: 0.88rem;
+            padding: 0.6rem 0.8rem;
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 0.5rem;
+            border-left: 3px solid var(--accent-blue);
+        }
+
+        .rec-list li { border-left-color: var(--accent-amber); }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        @media print {
+            body { background: white; color: black; }
+            .btn-group, header .badge { display: none; }
+            .card { border: 1px solid #ccc; box-shadow: none; background: white; color: black; }
+            .prob-meter-container { background: #f8f9fa; border: 1px solid #ddd; }
+            .prob-number { color: #2e7d32 !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Student Placement Prediction & Career Analysis</h1>
+        <div class="badge">Supervised ML Engine: Scikit-learn Logistic Regression (90.42% Accuracy)</div>
+    </header>
+
+    <div class="grid-layout">
+        <!-- Input Form Card -->
+        <div class="card">
+            <h2>
+                <span>⚡ Student Academic & Skill Profile</span>
+                <span style="font-size: 0.8rem; color: var(--accent-blue); font-weight: 500;">Live What-If Simulator</span>
+            </h2>
+            <form id="predictionForm" onsubmit="event.preventDefault(); submitPrediction();">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="CGPA">CGPA: <span id="val_CGPA" style="color:var(--accent-blue)">8.20</span></label>
+                        <input type="range" id="CGPA" name="CGPA" step="0.05" min="4.0" max="10.0" value="8.20" class="slider-control" oninput="updateVal('CGPA', this.value); submitPrediction();">
+                    </div>
+                    <div class="form-group">
+                        <label for="Coding_Skill_Score">Coding Skill: <span id="val_Coding" style="color:var(--accent-blue)">75.0</span></label>
+                        <input type="range" id="Coding_Skill_Score" name="Coding_Skill_Score" step="1" min="0" max="100" value="75.0" class="slider-control" oninput="updateVal('Coding', this.value); submitPrediction();">
+                    </div>
+                    <div class="form-group">
+                        <label for="Communication_Skill_Score">Communication: <span id="val_Comm" style="color:var(--accent-blue)">70.0</span></label>
+                        <input type="range" id="Communication_Skill_Score" name="Communication_Skill_Score" step="1" min="0" max="100" value="70.0" class="slider-control" oninput="updateVal('Comm', this.value); submitPrediction();">
+                    </div>
+                    <div class="form-group">
+                        <label for="Aptitude_Score">Aptitude Score: <span id="val_Aptitude" style="color:var(--accent-blue)">78.0</span></label>
+                        <input type="range" id="Aptitude_Score" name="Aptitude_Score" step="1" min="0" max="100" value="78.0" class="slider-control" oninput="updateVal('Aptitude', this.value); submitPrediction();">
+                    </div>
+                    <div class="form-group">
+                        <label for="10th_Percentage">10th Percentage (%): <span id="val_10th" style="color:var(--accent-blue)">85.0</span></label>
+                        <input type="range" id="10th_Percentage" name="10th_Percentage" step="0.5" min="50" max="100" value="85.0" class="slider-control" oninput="updateVal('10th', this.value); submitPrediction();">
+                    </div>
+                    <div class="form-group">
+                        <label for="12th_Percentage">12th Percentage (%): <span id="val_12th" style="color:var(--accent-blue)">82.0</span></label>
+                        <input type="range" id="12th_Percentage" name="12th_Percentage" step="0.5" min="50" max="100" value="82.0" class="slider-control" oninput="updateVal('12th', this.value); submitPrediction();">
+                    </div>
+                    <div class="form-group">
+                        <label for="Backlogs">Active Backlogs</label>
+                        <select id="Backlogs" name="Backlogs" onchange="submitPrediction();">
+                            <option value="0" selected>0 Backlogs (Clean)</option>
+                            <option value="1">1 Active Backlog</option>
+                            <option value="2">2 Active Backlogs</option>
+                            <option value="3">3+ Active Backlogs</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="Internship_Experience">Internship Experience</label>
+                        <select id="Internship_Experience" name="Internship_Experience" onchange="submitPrediction();">
+                            <option value="1" selected>Yes (Has Internship)</option>
+                            <option value="0">No (No Internship)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="Projects">Projects Completed</label>
+                        <select id="Projects" name="Projects" onchange="submitPrediction();">
+                            <option value="1">1 Project</option>
+                            <option value="2">2 Projects</option>
+                            <option value="3" selected>3 Projects</option>
+                            <option value="4">4 Projects</option>
+                            <option value="5">5+ Projects</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="Certifications">Industry Certifications</label>
+                        <select id="Certifications" name="Certifications" onchange="submitPrediction();">
+                            <option value="0">0 Certifications</option>
+                            <option value="1">1 Certification</option>
+                            <option value="2" selected>2 Certifications</option>
+                            <option value="3">3 Certifications</option>
+                            <option value="4">4+ Certifications</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label for="Attendance">Academic Attendance (%): <span id="val_Attendance" style="color:var(--accent-blue)">88.0%</span></label>
+                        <input type="range" id="Attendance" name="Attendance" step="1" min="50" max="100" value="88.0" class="slider-control" oninput="updateVal('Attendance', this.value); submitPrediction();">
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="loadDemoProfile('high')">High Profile</button>
+                    <button type="button" class="btn btn-secondary" onclick="loadDemoProfile('avg')">Avg Profile</button>
+                    <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Print / Save Report</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Results Output Card -->
+        <div class="card">
+            <h2>🎯 Machine Learning Career Analysis</h2>
+            <div id="resultsContent">
+                <!-- Probability Gauge -->
+                <div class="prob-meter-container">
+                    <div class="prob-number" id="probNumber" style="color: var(--accent-green)">91.5%</div>
+                    <div class="status-badge status-high" id="statusBadge">HIGH PLACEMENT CHANCE</div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="probFill" style="width: 91.5%; background: var(--accent-green);"></div>
+                    </div>
+                    
+                    <!-- Placement Tier Box -->
+                    <div class="tier-box" id="tierBox">
+                        <div class="tier-title" id="tierTitle">Tier 1: Product & Core Tech Companies (12.0 - 24.0 LPA)</div>
+                        <div class="tier-goal" id="tierGoal">Target competitive programming contests and system design fundamentals.</div>
+                    </div>
+                </div>
+
+                <!-- Matched Roles -->
+                <div class="section-title">Matched CSE Career Roles</div>
+                <div class="role-grid" id="roleGrid">
+                    <div class="role-card">
+                        <h4>Software Development Engineer (SDE)</h4>
+                        <p>95% Match — Data Structures & Algorithms</p>
+                    </div>
+                    <div class="role-card">
+                        <h4>Full-Stack Web Developer</h4>
+                        <p>88% Match — Practical Application Projects</p>
+                    </div>
+                </div>
+
+                <!-- Peer Benchmark Gap Table -->
+                <div class="section-title">Peer Benchmark Analysis</div>
+                <table class="benchmark-table">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Your Score</th>
+                            <th>Placed Avg</th>
+                            <th>Top 10% Avg</th>
+                        </tr>
+                    </thead>
+                    <tbody id="benchmarkBody">
+                        <tr><td>CGPA</td><td>8.20</td><td>7.78</td><td>8.80</td></tr>
+                        <tr><td>Coding Skill</td><td>75.0</td><td>74.2</td><td>88.0</td></tr>
+                        <tr><td>Aptitude</td><td>78.0</td><td>66.9</td><td>85.0</td></tr>
+                    </tbody>
+                </table>
+
+                <!-- Recs -->
+                <div class="section-title">Personalized Improvement Recommendations</div>
+                <ul class="rec-list" id="recList">
+                    <li>✓ Excellent student profile! Keep honing advanced problem-solving skills and mock interview practice.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Powered by Python, NumPy, Pandas, Matplotlib & Scikit-learn</p>
+    </footer>
+</div>
+
+<script>
+    const MODEL_WEIGHTS = {
+        coef: [1.536133, -0.135223, 0.477246, -1.327481, 1.210618, 0.887507, 0.775567, 1.134900, 0.730034, 0.776113, 0.221432],
+        intercept: 3.780856,
+        mean: [7.551896, 76.279865, 75.562906, 0.406250, 71.009073, 67.459063, 0.612500, 2.820833, 1.819792, 66.048479, 82.423667],
+        scale: [1.072653, 10.310477, 10.943990, 0.613700, 14.913517, 14.355103, 0.487179, 1.737810, 1.338463, 13.278580, 8.658554]
+    };
+
+    const FEATURE_NAMES = [
+        "CGPA", "10th_Percentage", "12th_Percentage", "Backlogs",
+        "Coding_Skill_Score", "Communication_Skill_Score",
+        "Internship_Experience", "Projects", "Certifications",
+        "Aptitude_Score", "Attendance"
+    ];
+
+    function updateVal(id, val) {
+        const labelEl = document.getElementById('val_' + id);
+        if (labelEl) labelEl.innerText = val + (id === 'Attendance' ? '%' : '');
+    }
+
+    function calculateLocalPrediction(data) {
+        let zSum = MODEL_WEIGHTS.intercept;
+        FEATURE_NAMES.forEach((feat, i) => {
+            const val = parseFloat(data[feat] || 0);
+            const zScore = (val - MODEL_WEIGHTS.mean[i]) / MODEL_WEIGHTS.scale[i];
+            zSum += MODEL_WEIGHTS.coef[i] * zScore;
+        });
+
+        const prob = Math.min(Math.max((1 / (1 + Math.exp(-zSum))) * 100, 0.1), 99.9);
+        
+        let label = "HIGH PLACEMENT CHANCE";
+        if (prob < 50) label = "LOW PLACEMENT CHANCE - NEEDS IMPROVEMENT";
+        else if (prob < 75) label = "MODERATE PLACEMENT CHANCE";
+
+        // Tier
+        let tierName = "Tier 1: Product & Core Tech (12.0 - 24.0 LPA)";
+        let tierGoal = "Target competitive programming contests and system design fundamentals.";
+        let tierColor = "#22c55e";
+
+        if (prob < 50 || data.Backlogs > 0 || data.CGPA < 7.0) {
+            tierName = "Tier 3: Mass Recruiters & IT Services (3.5 - 6.0 LPA)";
+            tierGoal = "Clear backlogs and increase Coding score to reach Tier 2 (6+ LPA).";
+            tierColor = "#f59e0b";
+        } else if (prob < 78 || data.Coding_Skill_Score < 75) {
+            tierName = "Tier 2: Enterprise IT Solutions (6.0 - 12.0 LPA)";
+            tierGoal = "Raise Coding Score above 75 & build 1 more project to reach Tier 1 (12+ LPA).";
+            tierColor = "#38bdf8";
+        }
+
+        // Roles
+        const roles = [];
+        if (data.Coding_Skill_Score >= 75 && data.Projects >= 3) {
+            roles.push({ title: "Software Development Engineer (SDE)", desc: "Strong Data Structures & Core CS foundation" });
+        }
+        if (data.Aptitude_Score >= 75 && data.CGPA >= 7.8) {
+            roles.push({ title: "Data Analyst / ML Trainee", desc: "High quantitative analytical aptitude" });
+        }
+        if (data.Communication_Skill_Score >= 75) {
+            roles.push({ title: "Technical Solutions / Consultant", desc: "Excellent client interaction & soft skills" });
+        }
+        if (roles.length === 0) {
+            roles.push({ title: "Associate Software Engineer", desc: "General IT & application development" });
+        }
+
+        // Recommendations
+        const recs = [];
+        if (data.Coding_Skill_Score < 70) recs.push("Improve coding skills (Current: " + data.Coding_Skill_Score + "/100, Target: 70+). Practice DSA daily.");
+        if (data.CGPA < 7.5) recs.push("Focus on academic CGPA (Current: " + data.CGPA + ", Target: 7.5+).");
+        if (data.Backlogs > 0) recs.push("Prioritize clearing " + data.Backlogs + " active backlog(s).");
+        if (data.Communication_Skill_Score < 70) recs.push("Enhance communication & interview speaking skills.");
+        if (data.Projects < 3) recs.push("Build more practical software projects (Target: 3+).");
+        if (data.Aptitude_Score < 70) recs.push("Practice quantitative aptitude & logical reasoning.");
+        
+        if (recs.length === 0) recs.push("Excellent student profile! Keep honing advanced problem-solving skills.");
+
+        return {
+            placement_probability: prob,
+            prediction_label: label,
+            placement_tier: { tier_name: tierName, next_goal: tierGoal, badge_color: tierColor },
+            recommended_roles: roles,
+            recommendations: recs
+        };
+    }
+
+    async function submitPrediction() {
+        const form = document.getElementById('predictionForm');
+        const formData = new FormData(form);
+        const data = {};
+        formData.forEach((value, key) => data[key] = parseFloat(value));
+
+        try {
+            const response = await fetch('/api/predict', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                const result = await response.json();
+                renderResults(result);
+                return;
+            }
+        } catch (err) { }
+
+        const localResult = calculateLocalPrediction(data);
+        renderResults(localResult);
+    }
+
+    function renderResults(res) {
+        const prob = res.placement_probability;
+        const label = res.prediction_label;
+        const tier = res.placement_tier;
+        
+        const numberEl = document.getElementById('probNumber');
+        const badgeEl = document.getElementById('statusBadge');
+        const fillEl = document.getElementById('probFill');
+        const tierTitleEl = document.getElementById('tierTitle');
+        const tierGoalEl = document.getElementById('tierGoal');
+        const tierBoxEl = document.getElementById('tierBox');
+
+        numberEl.innerText = prob.toFixed(1) + '%';
+        fillEl.style.width = Math.min(prob, 100) + '%';
+
+        if (prob >= 75) {
+            numberEl.style.color = 'var(--accent-green)';
+            fillEl.style.background = 'var(--accent-green)';
+            badgeEl.className = 'status-badge status-high';
+        } else if (prob >= 50) {
+            numberEl.style.color = 'var(--accent-amber)';
+            fillEl.style.background = 'var(--accent-amber)';
+            badgeEl.className = 'status-badge status-mod';
+        } else {
+            numberEl.style.color = 'var(--accent-red)';
+            fillEl.style.background = 'var(--accent-red)';
+            badgeEl.className = 'status-badge status-low';
+        }
+
+        badgeEl.innerText = label;
+
+        if (tier) {
+            tierTitleEl.innerText = tier.tier_name;
+            tierGoalEl.innerText = tier.next_goal;
+            tierBoxEl.style.borderLeftColor = tier.badge_color || 'var(--accent-green)';
+            tierTitleEl.style.color = tier.badge_color || 'var(--accent-green)';
+        }
+
+        // Roles
+        const roleGrid = document.getElementById('roleGrid');
+        if (res.recommended_roles) {
+            roleGrid.innerHTML = res.recommended_roles.map(r => 
+                `<div class="role-card"><h4>${r.title || r.name}</h4><p>${r.description || r.desc}</p></div>`
+            ).join('');
+        }
+
+        // Benchmark Table
+        const form = document.getElementById('predictionForm');
+        const cgpa = parseFloat(form.CGPA.value);
+        const coding = parseFloat(form.Coding_Skill_Score.value);
+        const aptitude = parseFloat(form.Aptitude_Score.value);
+
+        document.getElementById('benchmarkBody').innerHTML = `
+            <tr><td>CGPA</td><td>${cgpa.toFixed(2)}</td><td>7.78</td><td>8.80</td></tr>
+            <tr><td>Coding Skill</td><td>${coding.toFixed(1)}</td><td>74.2</td><td>88.0</td></tr>
+            <tr><td>Aptitude Score</td><td>${aptitude.toFixed(1)}</td><td>66.9</td><td>85.0</td></tr>
+        `;
+
+        // Recs
+        const recList = document.getElementById('recList');
+        recList.innerHTML = res.recommendations.map(r => `<li>✓ ${r}</li>`).join('');
+    }
+
+    function loadDemoProfile(type) {
+        if (type === 'high') {
+            document.getElementById('CGPA').value = 9.1; updateVal('CGPA', '9.1');
+            document.getElementById('10th_Percentage').value = 92.0; updateVal('10th', '92.0');
+            document.getElementById('12th_Percentage').value = 90.0; updateVal('12th', '90.0');
+            document.getElementById('Backlogs').value = 0;
+            document.getElementById('Coding_Skill_Score').value = 88.0; updateVal('Coding', '88.0');
+            document.getElementById('Communication_Skill_Score').value = 85.0; updateVal('Comm', '85.0');
+            document.getElementById('Internship_Experience').value = 1;
+            document.getElementById('Projects').value = 5;
+            document.getElementById('Certifications').value = 4;
+            document.getElementById('Aptitude_Score').value = 90.0; updateVal('Aptitude', '90.0');
+            document.getElementById('Attendance').value = 95.0; updateVal('Attendance', '95.0');
+        } else {
+            document.getElementById('CGPA').value = 7.2; updateVal('CGPA', '7.2');
+            document.getElementById('10th_Percentage').value = 74.0; updateVal('10th', '74.0');
+            document.getElementById('12th_Percentage').value = 71.0; updateVal('12th', '71.0');
+            document.getElementById('Backlogs').value = 0;
+            document.getElementById('Coding_Skill_Score').value = 64.0; updateVal('Coding', '64.0');
+            document.getElementById('Communication_Skill_Score').value = 65.0; updateVal('Comm', '65.0');
+            document.getElementById('Internship_Experience').value = 0;
+            document.getElementById('Projects').value = 2;
+            document.getElementById('Certifications').value = 1;
+            document.getElementById('Aptitude_Score').value = 68.0; updateVal('Aptitude', '68.0');
+            document.getElementById('Attendance').value = 80.0; updateVal('Attendance', '80.0');
+        }
+        submitPrediction();
+    }
+
+    window.onload = submitPrediction;
+</script>
+</body>
+</html>

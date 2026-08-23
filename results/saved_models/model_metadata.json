@@ -1,0 +1,24 @@
+{
+    "best_model_name": "Logistic Regression",
+    "feature_columns": [
+        "CGPA",
+        "10th_Percentage",
+        "12th_Percentage",
+        "Backlogs",
+        "Coding_Skill_Score",
+        "Communication_Skill_Score",
+        "Internship_Experience",
+        "Projects",
+        "Certifications",
+        "Aptitude_Score",
+        "Attendance"
+    ],
+    "metrics": {
+        "Model": "Logistic Regression",
+        "Accuracy": 0.9042,
+        "Precision": 0.9171,
+        "Recall": 0.9691,
+        "F1 Score": 0.9424,
+        "ROC AUC": 0.9474
+    }
+}
