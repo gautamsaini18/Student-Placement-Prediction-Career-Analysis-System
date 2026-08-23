@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "name": "student-placement-prediction",
+  "cleanUrls": true,
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ]
+}
