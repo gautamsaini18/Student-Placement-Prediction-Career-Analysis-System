@@ -1,0 +1,11 @@
+main.py
+data_processing/
+dataset/
+models/
+prediction/
+ui/
+visualization/
+tests/
+__pycache__/
+*.pkl
+*.csv
